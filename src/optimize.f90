@@ -6,9 +6,9 @@ use types, only: dp
 use utils, only: stop_error
 implicit none
 private
-public bisect,secant
+public bisect,secant,func
 
-interface
+abstract interface
     real(dp) function func(x)
     import :: dp
     implicit none
