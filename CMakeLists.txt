@@ -1,17 +1,19 @@
-cmake_minimum_required(VERSION 2.6 FATAL_ERROR)
+cmake_minimum_required(VERSION 3.5)
 
 set(CMAKE_USER_MAKE_RULES_OVERRIDE ${CMAKE_SOURCE_DIR}/cmake/UserOverride.cmake)
 
-enable_language(Fortran)
-
-project(fortranutils)
+project(fortranutils
+    DESCRIPTION "Various utilities for Fortran program"
+    LANGUAGES Fortran)
 
 set(CMAKE_MODULE_PATH ${PROJECT_SOURCE_DIR}/cmake)
 
-set(WITH_LAPACK yes
-    CACHE BOOL "Build with LAPACK support")
-set(WITH_HDF5 no
-    CACHE BOOL "Build with HDF5 support")
+option(WITH_LAPACK "Build with LAPACK support" ON)
+option(WITH_HDF5 "Build with HDF5 support" OFF)
+
+if (WITH_LAPACK)
+    find_package(LAPACK REQUIRED)
+endif()
 
 # Make sure that CMAKE_BUILD_TYPE is either Debug or Release:
 if (NOT CMAKE_BUILD_TYPE)

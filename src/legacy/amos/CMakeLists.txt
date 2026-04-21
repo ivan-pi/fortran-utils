@@ -42,6 +42,15 @@ set(SRC
     zwrsk.f
 )
 
+# Fix for Issue #31
+set(is_gfortran "$<COMPILE_LANG_AND_ID:Fortran,GNU>")
+set(gf75_or_later "$<AND:${is_gfortran},$<VERSION_GREATER_EQUAL:$<Fortran_COMPILER_VERSION>,7.5>>")
+set_source_files_properties(zunk1.f zunk2.f
+    PROPERTIES COMPILE_OPTIONS
+        "$<${gf75_or_later}:-Wno-error=do-subscript>")
+
 add_library(amos ${SRC})
-target_compile_options(amos PRIVATE -Wno-implicit-interface -Wno-compare-reals)
+target_compile_options(amos PRIVATE
+    "$<${is_gfortran}:-Wno-implicit-interface;-Wno-compare-reals>")
+
 add_library(p::amos ALIAS amos)
