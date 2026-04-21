@@ -7,7 +7,7 @@ module splines
 ! derivative is determined such that it is smooth.
 !
 ! High level API: spline3, spline3ders.
-! Low level API: the rest of public soubroutines.
+! Low level API: the rest of public subroutines.
 !
 ! Use the high level API to obtain cubic spline fit with consistent boundary
 ! conditions and optionally the derivatives. Use the low level API if more fine
